@@ -1,23 +1,460 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Home</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <!--
-      Need a visual blank slate?
-      Remove all code in `styles.css`!
-    -->
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="script.js"></script>
-  </head>
-  <body>
-    <nav>
-      <a href="/" aria-current="page">Home</a>
-      <a href="/page2.html">Other page</a>
-    </nav>
-    <main>
-      <h1>Home page</h1>
-    </main>
-  </body>
-</html>
+
+<style>
+    /* 폰트, 기본 레이아웃 및 색상 변경 */
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      line-height: 1.8;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      background-color: #f7f9fc; /* 부드러운 배경색 */
+      font-size: 16px;
+    }
+
+    /* 레이아웃 컨테이너 */
+    header, section, footer {
+      padding: 30px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    /* 헤더 디자인 */
+    header {
+      background-color: #ffffff;
+      padding: 60px 20px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      border-bottom: 5px solid #0056b3; /* 메인 컬러 강조 */
+    }
+    header h1 {
+      color: #0056b3; /* 메인 컬러 */
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    header p {
+      color: #555;
+      font-size: 1.1em;
+      margin-bottom: 25px;
+    }
+
+    /* CTA 버튼 스타일 */
+    .cta-btn {
+      display: inline-block;
+      padding: 18px 35px;
+      background-color: #007bff; /* 메인 컬러 */
+      color: #fff;
+      font-size: 1.1em;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.3s ease, transform 0.2s ease;
+      box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+    }
+    .cta-btn:hover {
+      background-color: #0056b3;
+      transform: translateY(-2px);
+    }
+
+    /* 섹션 제목 스타일 */
+    section h2 {
+      color: #0056b3;
+      font-size: 2em;
+      border-bottom: 3px solid #e9ecef;
+      padding-bottom: 10px;
+      margin-top: 40px;
+      margin-bottom: 25px;
+      font-weight: 700;
+    }
+    section h3 {
+      color: #0056b3;
+      font-size: 1.4em;
+      margin-top: 30px;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    /* 리스트 및 인용구 스타일 */
+    ul, ol {
+      padding-left: 20px;
+      margin-bottom: 20px;
+    }
+    li {
+      margin-bottom: 10px;
+    }
+    blockquote {
+      background-color: #e9f0f7;
+      border-left: 5px solid #007bff;
+      margin: 25px 0;
+      padding: 20px;
+      font-style: italic;
+      line-height: 1.6;
+      font-size: 1.05em;
+      color: #555;
+    }
+
+    /* 테이블 스타일 */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px 15px;
+      text-align: left;
+    }
+    th {
+      background-color: #f1f7fe;
+      font-weight: 600;
+      color: #333;
+    }
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    /* 폼 디자인 (체류 시간 증가 목적) */
+    .form-section {
+      background-color: #ffffff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      margin-top: 30px;
+    }
+    .form-section label {
+      display: block;
+      margin-top: 15px;
+      font-weight: 600;
+      color: #444;
+    }
+    .form-section input[type="text"],
+    .form-section select {
+      width: calc(100% - 22px);
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 1em;
+    }
+    .form-section button {
+      background-color: #28a745;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1.05em;
+      margin-top: 20px;
+      width: 100%;
+      transition: background 0.3s ease;
+    }
+    .form-section button:hover {
+      background-color: #218838;
+    }
+
+    /* 하이라이트 박스 (정보 강조) */
+    .highlight-box {
+      background-color: #fff3cd;
+      border: 1px solid #ffeeba;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px 0;
+      color: #856404;
+    }
+
+    /* 외부 링크 강조 */
+    .external-links ul {
+      list-style-type: disc;
+      padding-left: 20px;
+    }
+    .external-links a {
+      color: #007bff;
+      text-decoration: none;
+    }
+    .external-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* 푸터 스타일 */
+    footer {
+      background-color: #333;
+      color: #f1f1f1;
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 0.9em;
+      margin-top: 40px;
+    }
+    footer address {
+      font-style: normal;
+      margin-top: 10px;
+    }
+  </style>
+
+  <!-- Schema Markup JSON-LD (중고장기렌트카 서비스 최적화) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CarRental",
+    "name": "중고장기렌트카 비교 견적 센터",
+    "description": "2026년 최신 중고장기렌트카 가격 비교, 장단점 분석 및 추천 차량 리스트를 제공합니다. 저렴한 비용으로 빠르게 차량을 이용하세요.",
+    "url": "https://example.com/used-longterm-rental",
+    "telephone": "1661-1234",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "서울특별시",
+      "addressRegion": "대한민국",
+      "postalCode": "12345",
+      "streetAddress": "가상의 주소"
+    },
+    "serviceType": [
+      "중고장기렌트",
+      "신차장기렌트 비교",
+      "즉시출고 차량",
+      "장기렌트 승계"
+    ],
+    "review": [
+      {
+        "@type": "Review",
+        "author": { "@type": "Person", "name": "김민준" },
+        "reviewBody": "신차 대비 월 납입금이 저렴해서 부담 없이 이용할 수 있었고, 출고도 빨랐습니다.",
+        "reviewRating": { "@type": "Rating", "ratingValue": "5" }
+      },
+      {
+        "@type": "Review",
+        "author": { "@type": "Person", "name": "박지영" },
+        "reviewBody": "다양한 업체 견적을 한 번에 비교해줘서 시간 절약이 되었고, 저에게 맞는 차량을 잘 추천받았습니다.",
+        "reviewRating": { "@type": "Rating", "ratingValue": "4.5" }
+      }
+    ]
+  }
+  </script>
+
+  <!-- SEO 메타 태그 -->
+  <meta property="og:title" content="2026년 중고장기렌트카 가격 비교, 장단점 분석 및 추천 차량 리스트">
+  <meta property="og:description" content="중고장기렌트카 전문 비교 견적 서비스. 신차 장기렌트 대비 저렴한 가격, 빠른 출고, 다양한 혜택 비교. 2026년 최신 정보 기반 맞춤형 견적 안내.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://example.com/used-longterm-rental">
+</head>
+<body>
+  <header>
+    <h1>2026년 중고장기렌트카: 가격 비교, 장단점 분석 및 추천 차량 총정리</h1>
+    <p>신차 장기렌트카 대비 초기 비용 없이 저렴하게 이용하는 방법, <strong>중고장기렌트카</strong>의 모든 것을 알아봅니다.</p>
+    <a href="#quote-form" class="cta-btn">📞 실시간 견적 문의하기</a>
+  </header>
+
+  <section id="introduction">
+    <h2>중고장기렌트카란 무엇인가?</h2>
+    <p>중고장기렌트카는 장기렌트 계약이 종료된 후 반납된 차량을 대상으로 하는 렌트 상품입니다. 신차 장기렌트와 동일하게 일정 기간(보통 12개월~48개월) 동안 월 납입금을 내고 차량을 이용할 수 있습니다. 최근 고금리 시대와 인플레이션으로 인해 신차 가격 부담이 커지면서 중고장기렌트카에 대한 관심이 급증하고 있습니다. 2026년 현재 시장에서는 신차급의 깨끗한 차량도 많이 나오고 있어, 저렴한 가격으로 고품질의 차량을 이용하려는 소비자들에게 최적의 대안으로 떠오르고 있습니다.</p>
+
+    <div class="highlight-box">
+      <strong>핵심 장점 요약:</strong> 신차 대비 약 20%~40% 저렴한 월 납입금, 초기 보증금 및 선수금 부담 최소화, 빠른 출고(신차는 출고 대기가 길지만, 중고는 즉시 출고 가능), 다양한 보험 및 정비 서비스 포함.
+    </div>
+
+    <h3>중고장기렌트카와 신차 장기렌트의 차이점</h3>
+    <p>중고장기렌트와 신차 장기렌트의 가장 큰 차이점은 차량의 상태와 비용입니다. 신차는 계약 즉시 새 차를 받는 반면, 중고장기렌트카는 이미 사용 이력이 있는 차량을 이용합니다. 따라서 월 납입금 견적이 훨씬 저렴하며, 중고차 특성상 재고가 있는 차량을 바로 출고할 수 있어 긴 출고 대기 시간을 피할 수 있습니다. 신차는 원하는 옵션과 색상을 선택할 수 있지만, 중고는 재고 차량 내에서 선택해야 하는 단점도 있습니다.</p>
+    <p><strong>평균 비용</strong> 측면에서 보면, 신차 장기렌트 월 납입금이 50만 원이라면, 동급 중고장기렌트카는 30만 원~40만 원 수준으로 <strong>예상 금액</strong>을 잡을 수 있습니다. 초기 <strong>가입</strong> 시 들어가는 보증금이나 선수금도 중고가 더 저렴하거나 없는 경우가 많아, 초기 <strong>비용</strong> 부담을 줄이는 데 효과적입니다.</p>
+  </section>
+
+  <section id="pros-cons">
+    <h2>중고장기렌트카 장단점 상세 분석</h2>
+    <p>중고장기렌트카 <strong>장점</strong>과 <strong>단점</strong>을 명확하게 파악하여 자신에게 맞는 <strong>가입</strong> 방식을 결정하는 것이 중요합니다. 특히, <strong>싼곳</strong>이나 <strong>저렴한곳</strong>만 찾기보다는 <strong>전문 업체</strong>의 <strong>후기</strong>를 통해 서비스 품질을 확인하는 것이 필요합니다.</p>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>구분</th>
+            <th>장점 (Pros)</th>
+            <th>단점 (Cons)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>비용 효율성</td>
+            <td>신차 대비 <strong>가격</strong>이 <strong>저렴한</strong> 월 납입금<br>초기 보증금 및 <strong>비용</strong> 부담 최소화</td>
+            <td><strong>신차급</strong> 대비 아주 미세한 감가 상각 존재<br>차량 연식이 오래될수록 정비 <strong>비용</strong> 증가 가능성 (업체 정비 범위 확인 필수)</td>
+          </tr>
+          <tr>
+            <td>출고 및 이용</td>
+            <td><strong>즉시 출고</strong> 가능 (신차 출고 대기 6개월 이상 소요)<br>단기 계약 가능 (12개월~24개월)</td>
+            <td>원하는 옵션 및 색상 선택 제한적<br>주행 거리가 일정 수준 이상인 차량이 존재함</td>
+          </tr>
+          <tr>
+            <td>보험 및 관리</td>
+            <td>사고 발생 시 보험료 할증 없음<br>정기적인 차량 점검 및 정비 지원 (업체별 <strong>혜택</strong> 상이)</td>
+            <td><strong>내돈내산</strong> 중고차 구매와 달리 명의가 렌트사 소유<br>약정 주행거리 초과 시 추가 <strong>비용</strong> 발생</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>중고장기렌트카 가입 시 고려 사항</h3>
+    <p><strong>가입</strong>을 고려한다면 몇 가지 확인해야 할 사항이 있습니다. 첫째, 렌터카 업체별로 <strong>지원금</strong>이나 <strong>사은품</strong>, <strong>할인</strong> <strong>혜택</strong>이 다릅니다. <strong>싼곳</strong>을 찾는 것도 중요하지만, 보장되는 정비 서비스와 사고 발생 시 대처 방안을 꼼꼼히 비교해야 합니다. 둘째, 차량의 정확한 연식과 주행거리, 정비 이력을 확인해야 합니다. <strong>전문 업체</strong>에서는 이를 투명하게 공개하므로, <strong>비교</strong> 시 참고할 수 있습니다. 셋째, <strong>예상 금액</strong>을 산출할 때 월 납입금 외에 사고 시 면책금, 반납 시 초과 주행거리 <strong>비용</strong> 등을 종합적으로 고려해야 합니다.</p>
+  </section>
+
+  <section id="vehicle-recommendations">
+    <h2>2026년 인기 중고장기렌트카 추천 차량 리스트</h2>
+    <p>중고장기렌트 시장에서 가장 인기가 많은 차종은 주로 사회 초년생, 출퇴근용으로 적합한 준중형 및 중형 세단입니다. 또한 패밀리카로 활용도가 높은 SUV도 수요가 높습니다. <strong>내돈내산</strong> <strong>후기</strong>가 많은 차종들을 중심으로 <strong>비교</strong> 분석하여 2026년 기준 <strong>추천</strong> 차량 리스트를 정리했습니다. <strong>평균</strong>적인 <strong>견적</strong>을 산출할 때 이 리스트를 참고하면 좋습니다.</p>
+
+    <h3>1. 준중형/중형 세단 (가성비 및 연비)</h3>
+    <ul>
+      <li><strong>현대 아반떼 CN7:</strong> 사회 초년생의 <strong>신규 가입</strong> 1순위. 연비가 우수하고 유지 <strong>비용</strong>이 저렴하여 <strong>저렴한곳</strong>을 찾는 분들에게 가장 인기가 높습니다. <strong>후기</strong>를 보면 가성비에 대한 만족도가 매우 높습니다.</li>
+      <li><strong>기아 K5 DL3:</strong> 디자인과 실용성을 동시에 갖춘 중형 세단. <strong>신차급</strong> 모델이 많으며, <strong>할인</strong> <strong>혜택</strong>이 적용될 경우 <strong>가입</strong> 문의가 폭주합니다. <strong>가격</strong> 대비 만족도가 높습니다.</li>
+      <li><strong>현대 쏘나타 DN8:</strong> 부드러운 승차감과 넓은 실내 공간이 장점. 장거리 운행이 많은 분들이 <strong>추천</strong>하는 차량입니다. <strong>예상 금액</strong>은 아반떼보다 높지만, 패밀리카로 활용하기 좋습니다.</li>
+      <li><strong>르노 XM3:</strong> 독특한 디자인과 높은 연비로 틈새 시장을 공략. <strong>평균</strong> <strong>견적</strong>이 상대적으로 낮아 <strong>싼곳</strong>을 찾는 고객에게 적합합니다.</li>
+    </ul>
+
+    <h3>2. 준대형 세단 및 고급차 (승차감 및 품격)</h3>
+    <ul>
+      <li><strong>현대 그랜저 IG/GN7:</strong> 준대형 세단의 스테디셀러. <strong>신규 가입</strong> 고객 중 품격 있는 차량을 원하는 분들이 선택합니다. <strong>중고장기렌트</strong> 시장에서는 <strong>신차</strong> 대비 월 납입금이 크게 절감되어 인기가 높습니다.</li>
+      <li><strong>기아 K8:</strong> K7의 후속 모델로 고급스러운 실내 디자인이 특징. <strong>가격</strong>은 높지만 <strong>할인</strong>된 <strong>비용</strong>으로 이용할 수 있는 기회입니다.</li>
+      <li><strong>제네시스 G80:</strong> 프리미엄 브랜드 제네시스를 <strong>저렴한곳</strong>에서 이용할 수 있는 방법. <strong>전문 업체</strong>의 <strong>후기</strong>를 보면 만족도가 매우 높은 편입니다.</li>
+    </ul>
+
+    <h3>3. SUV 및 RV (실용성 및 패밀리카)</h3>
+    <ul>
+      <li><strong>기아 쏘렌토 MQ4:</strong> 중형 SUV 시장의 최강자. 넓은 실내와 넉넉한 적재 공간으로 패밀리카 <strong>추천</strong> 1순위입니다. <strong>가입</strong> <strong>후기</strong>가 압도적으로 많은 차량 중 하나입니다.</li>
+      <li><strong>현대 싼타페 TM/MX5:</strong> 쏘렌토와 함께 중형 SUV 시장을 양분하는 모델. <strong>전문 업체</strong>에서는 다양한 옵션의 싼타페 재고를 확보하고 있습니다.</li>
+      <li><strong>기아 카니발 KA4:</strong> 다인승 차량이 필요한 고객에게 필수적인 선택지. <strong>평균</strong> <strong>가격</strong>이 높아 신차 구매가 부담스럽지만, <strong>중고장기렌트</strong>로는 <strong>저렴한</strong> <strong>비용</strong>으로 이용 가능합니다.</li>
+      <li><strong>현대 팰리세이드:</strong> 대형 SUV의 대표 주자. 넉넉한 공간과 안정적인 주행 성능으로 <strong>가입</strong> 문의가 꾸준합니다.</li>
+      <li><strong>기아 셀토스:</strong> 소형 SUV 중 가장 인기 있는 모델. <strong>신규 가입</strong> 고객이 <strong>가장 저렴한</strong> <strong>견적</strong>을 찾을 때 많이 비교하는 차량입니다.</li>
+    </ul>
+
+    <h3>4. 전기차(EV) 및 하이브리드</h3>
+    <ul>
+      <li><strong>현대 아이오닉 5 / 기아 EV6:</strong> 전기차 보조금 제도의 변화로 인해 <strong>중고장기렌트</strong>로 전환되는 물량이 증가하고 있습니다. <strong>신차</strong> 대비 <strong>할인</strong> 폭이 커서 <strong>비용</strong> 절감 효과가 큽니다.</li>
+      <li><strong>현대 코나 EV:</strong> 소형 SUV 전기차로, 시내 주행이 많은 고객에게 <strong>추천</strong>합니다.</li>
+      <li><strong>현대 그랜저 하이브리드:</strong> 연비와 정숙성을 모두 잡은 모델. <strong>가격</strong>이 높은 편이지만 장기적으로 연료 <strong>비용</strong> 절감 <strong>혜택</strong>이 큽니다.</li>
+    </ul>
+  </section>
+
+  <section id="comparison-tips">
+    <h2>중고장기렌트카 싼곳 찾는 방법: 견적 비교 노하우</h2>
+    <p>중고장기렌트카 <strong>견적</strong>은 업체별로 <strong>가격</strong>과 조건이 상이합니다. 단순하게 월 <strong>비용</strong>이 <strong>저렴한곳</strong>만 찾기보다는 <strong>전문 업체</strong>의 <strong>혜택</strong>과 조건을 꼼꼼히 <strong>비교</strong>해야 합니다. <strong>내돈내산</strong> <strong>후기</strong>를 통해 실제 고객들의 만족도를 파악하는 것도 좋은 방법입니다. <strong>평균</strong>적으로 <strong>신규 가입</strong> 시 <strong>지원금</strong>이나 <strong>상품권</strong> <strong>혜택</strong>을 제공하는 <strong>업체</strong>가 있으므로, <strong>할인</strong> <strong>이벤트</strong>를 놓치지 않는 것이 중요합니다.</p>
+
+    <h3>1. 렌트 기간 및 주행거리 설정의 중요성</h3>
+    <p>계약 기간과 약정 주행거리는 월 납입금을 결정하는 가장 중요한 요소입니다. <strong>예상 금액</strong>을 산출할 때, 자신의 주행 패턴을 고려하여 적절한 주행거리를 설정해야 합니다. 주행거리를 너무 낮게 설정하면 반납 시 초과 <strong>비용</strong>이 발생하고, 너무 높게 설정하면 월 <strong>비용</strong>이 올라갑니다. <strong>장단점</strong>을 고려하여 현실적인 수치를 정하는 것이 중요합니다.</p>
+
+    <h3>2. 보험 조건 및 정비 서비스 확인</h3>
+    <p><strong>전문 업체</strong>마다 포함되는 보험 조건과 정비 서비스 범위가 다릅니다. 기본적으로 종합보험이 포함되지만, 자기부담금(면책금) 한도와 정비 서비스(엔진오일, 소모품 교체 등) 포함 여부를 <strong>비교</strong>해야 합니다. 정비 서비스 <strong>혜택</strong>이 잘 되어 있는 <strong>업체</strong>를 선택하면, 별도의 차량 관리 <strong>비용</strong>을 아낄 수 있습니다. <strong>신차급</strong> 차량이라 하더라도 꼼꼼히 확인해야 합니다.</p>
+
+    <h3>3. 중고장기렌트카 <strong>순위</strong>와 <strong>추천</strong> 업체 비교 (가상의 예시)</h3>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>업체명</th>
+            <th>주요 <strong>장점</strong></th>
+            <th><strong>할인</strong> <strong>혜택</strong> 및 조건</th>
+            <th><strong>후기</strong> 만족도 (가상)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>A 렌터카</td>
+            <td>대량 재고 보유, <strong>즉시 출고</strong> 전문</td>
+            <td><strong>신규 가입</strong> 시 <strong>현금지원</strong> 이벤트, 단기 계약 특화</td>
+            <td>높음 (빠른 출고 만족도)</td>
+          </tr>
+          <tr>
+            <td>B 렌터카</td>
+            <td>차량 <strong>신차급</strong> 관리, 꼼꼼한 정비 서비스</td>
+            <td><strong>상품권</strong> <strong>지원금</strong>, 중고차 연식별 <strong>할인</strong> 차등 적용</td>
+            <td>보통 (친절도 만족도)</td>
+          </tr>
+          <tr>
+            <td>C 렌터카</td>
+            <td><strong>저렴한곳</strong>, 최저가 <strong>비교</strong> <strong>견적</strong> 보장</td>
+            <td><strong>평균</strong> 대비 낮은 월 <strong>가격</strong>, <strong>혜택</strong>은 최소화</td>
+            <td>보통 (가성비 만족도)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4. 중고차 장기렌트와 승계의 <strong>차이점</strong></h3>
+    <p>중고장기렌트카는 렌트 업체에서 계약 기간이 끝난 차량을 재렌트하는 방식입니다. 반면, 장기렌트 승계는 기존 계약자가 남은 계약 기간을 다른 사람에게 넘기는 방식입니다. 승계는 계약자 본인의 신용도와 기존 계약 조건에 따라 <strong>비용</strong>이 결정되며, 중도 해지 수수료 부담 없이 <strong>가입</strong>할 수 있는 <strong>장점</strong>이 있습니다. <strong>신규 가입</strong> 고객에게 <strong>지원금</strong>을 주는 승계 차량도 많습니다. 중고장기렌트와 장기렌트 승계의 <strong>장단점</strong>을 <strong>비교</strong>하여 자신에게 더 유리한 방법을 선택할 수 있습니다.</p>
+  </section>
+
+  <section id="faq">
+    <h2>자주 묻는 질문 (FAQ)</h2>
+    <h3>Q. 중고장기렌트카 가입 조건이 궁금합니다.</h3>
+    <p>A. <strong>신규 가입</strong> 고객은 운전면허 취득 1년 이상, 만 21세 이상(업체별 상이)이 기본 조건입니다. 신용 등급 심사가 필요하며, 신용도에 따라 보증금이나 보증 보험 <strong>비용</strong>이 발생할 수 있습니다. <strong>전문 업체</strong>마다 조건이 다르므로, <strong>견적</strong> 상담 시 정확한 <strong>가입</strong> 조건을 확인하는 것이 중요합니다.</p>
+
+    <h3>Q. 중고장기렌트카도 LPG 차량이 있나요?</h3>
+    <p>A. 네, 중고장기렌트카 시장에는 LPG 차량도 많습니다. LPG 차량은 연료 <strong>비용</strong>이 <strong>저렴한곳</strong>을 찾는 분들에게 인기가 높습니다. 특히 <strong>쏘나타</strong>, <strong>K5</strong>, <strong>그랜저</strong> 등 중형 및 준대형 세단 LPG 모델 재고가 많습니다.</p>
+
+    <h3>Q. 사고 발생 시 처리 방법은 어떻게 되나요?</h3>
+    <p>A. 렌트카는 보험료 할증 걱정이 없습니다. 사고 발생 시 보험으로 처리되며, 계약 시 설정한 자기부담금(면책금)만 납부하면 됩니다. <strong>전문 업체</strong>의 <strong>혜택</strong> 중에는 사고 발생 시 무상 대차 서비스가 포함되는 경우도 있으니 <strong>비교</strong>하여 선택하는 것이 좋습니다.</p>
+  </section>
+
+  <section id="quote-form" class="form-section">
+    <h2>중고장기렌트카 실시간 맞춤 견적 신청</h2>
+    <p>고객님의 조건에 맞는 <strong>중고장기렌트카</strong> <strong>최저가</strong> <strong>견적</strong>을 실시간으로 <strong>비교</strong>해 드립니다. <strong>평균</strong> <strong>가격</strong>보다 <strong>저렴한곳</strong>을 찾으시나요? 아래 양식을 작성해 주시면 <strong>전문 업체</strong>의 <strong>추천</strong> 차량 리스트와 <strong>할인</strong> <strong>혜택</strong>을 안내해 드립니다. <strong>예상 금액</strong>을 바로 확인해 보세요.</p>
+    <form action="#" method="post">
+      <label for="car_model">희망 차량 모델 (1순위)</label>
+      <select id="car_model" name="car_model">
+        <option value="">차종을 선택해 주세요.</option>
+        <option value="아반떼">현대 아반떼</option>
+        <option value="K3">기아 K3</option>
+        <option value="K5">기아 K5</option>
+        <option value="쏘나타">현대 쏘나타</option>
+        <option value="그랜저">현대 그랜저</option>
+        <option value="K8">기아 K8</option>
+        <option value="싼타페">현대 싼타페</option>
+        <option value="쏘렌토">기아 쏘렌토</option>
+        <option value="카니발">기아 카니발</option>
+        <option value="팰리세이드">현대 팰리세이드</option>
+        <option value="아이오닉5">현대 아이오닉 5</option>
+        <option value="EV6">기아 EV6</option>
+        <option value="GV70">제네시스 GV70</option>
+        <option value="G80">제네시스 G80</option>
+        <option value="기타">기타 차종</option>
+      </select>
+
+      <label for="contract_term">희망 계약 기간</label>
+      <select id="contract_term" name="contract_term">
+        <option value="">기간을 선택해 주세요.</option>
+        <option value="12">12개월</option>
+        <option value="24">24개월</option>
+        <option value="36">36개월</option>
+        <option value="48">48개월</option>
+        <option value="other">기타</option>
+      </select>
+
+      <label for="mileage">희망 주행거리 (연간)</label>
+      <select id="mileage" name="mileage">
+        <option value="">주행거리를 선택해 주세요.</option>
+        <option value="10000">1만 km 이하</option>
+        <option value="20000">1만~2만 km</option>
+        <option value="30000">2만~3만 km</option>
+        <option value="unlimited">무제한</option>
+      </select>
+
+      <label for="name">성함</label>
+      <input type="text" id="name" name="name" placeholder="성함을 입력해 주세요" required>
+
+      <label for="phone">연락처</label>
+      <input type="text" id="phone" name="phone" placeholder="휴대폰 번호를 입력해 주세요" required>
+
+      <label for="requirements">요청 사항 (추가 <strong>혜택</strong>, <strong>할인</strong>, <strong>지원금</strong> 등)</label>
+      <textarea id="requirements" name="requirements" rows="4" placeholder="자세한 요청 사항을 입력해 주시면 더욱 정확한 견적을 드립니다."></textarea>
+
+      <button type="submit">무료 견적 요청하기</button>
+    </form>
+  </section>
+
+  <section id="external-info" class="external-links">
+    <h2>신뢰성 있는 외부 정보 및 참고 자료</h2>
+    <p>중고장기렌트카 서비스는 법규 및 관련 제도에 대한 이해가 필요합니다. 다음은 공신력 있는 기관에서 제공하는 관련 정보를 참고하여 신뢰성을 높였습니다.</p>
+    <ul>
+      <li><a href="https://namu.wiki/w/%EC%9E%A5%EA%B8%B0%EB%A0%8C%ED%8A%B8" target="_blank">나무위키: 장기렌터카</a> (장기렌터카 개념 및 장단점)</li>
+      <li><a href="https://www.gov.kr/main?a=search&searchKeyword=%EC%9E%A5%EA%B8%B0%EB%A0%8C%ED%8A%B8%EC%B0%A8%20%EC%A0%9C%EB%8F%84" target="_blank">대한민국 정부24: 장기렌트카 관련 제도</a> (차량 구매 및 이용 관련 법규)</li>
+      <li><a href="http://www.kostat.go.kr/portal/korea/kor_nw/2/6/2/index.board?bmode=read&aSeq=432247" target="_blank">통계청: 2024년 가구당 자동차 보유 현황</a> (차량 구매 트렌드 및 시장 현황)</li>
+      <li><a href="https://www.insurance.or.kr/" target="_blank">손해보험협회</a> (자동차 보험료 및 사고 관련 정보)</li>
+      <li><a href="https://www.molit.go.kr/portal/main.do" target="_blank">국토교통부</a> (자동차 등록 및 관리 규정)</li>
+    </ul>
+  </section>
+
+  
